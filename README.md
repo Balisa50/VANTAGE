@@ -1,36 +1,40 @@
 # VANTAGE
 
-Tech intelligence platform. Tracks what is happening across global tech, synthesises it, and scores each story so you can skim what matters.
+A daily technology briefing, produced automatically.
+
+Live: [vantage-ab.vercel.app](https://vantage-ab.vercel.app)
 
 ## What it does
 
-Six regions (Africa, Asia, Europe, Americas, MENA, Oceania), six categories (startups, policy, big tech, markets, infrastructure, AI). Every article gets pulled, compressed, and scored by signal strength. High signal means it is worth your time. Low signal means it is noise.
+Hundreds of thousands of technology articles are published every day, and most
+add little. VANTAGE gathers stories from six regions (Africa, Asia, Europe, the
+Americas, MENA and Oceania) across six categories: startups, policy, large
+technology firms, markets, infrastructure and AI. It writes a short summary of
+each and scores it by significance, so the briefing can be skimmed rather than
+read in full.
 
-The feed auto-refreshes. You do not need to go looking for things.
+The pipeline runs once a day on a schedule, without manual input.
 
 ## Stack
 
-- Next.js - frontend
-- LLM API - article synthesis and signal scoring
-- Vercel - hosting and cron pipeline
+- Next.js
+- A language-model API for summaries and scoring
+- Vercel for hosting and the scheduled pipeline
 
 ## Running locally
 
 ```bash
 npm install
-cp .env.example .env.local   # add your LLM API key
+cp .env.example .env.local   # add your API key
 npm run dev
 ```
 
-The pipeline runs on a cron schedule in production. For local testing, hit `/api/trigger` to fire it manually.
+In production the pipeline runs on a cron schedule. For local testing, call
+`/api/trigger` to run it once.
 
-## Env vars
+Environment variable: `ANTHROPIC_API_KEY`.
 
-```
-ANTHROPIC_API_KEY=
-```
+## Limitations
 
-## Live
-
-[vantage-ab.vercel.app](https://vantage-ab.vercel.app)
-
+The significance score is produced by a language model and reflects its
+judgement, not a validated measure, and generated summaries can contain errors.
